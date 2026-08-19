@@ -10,7 +10,7 @@ const io = require('socket.io')(http, {
 });
 
 // Serve the React client built files
-app.use(express.static(path.join(__dirname, 'client/dist')));
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 // Maintain state for security checks
 const userSockets = new Map(); // socket.id -> { username, room }
@@ -88,7 +88,7 @@ io.on('connection', (socket) => {
 
 // Fallback all routes to index.html for React SPA
 app.get('/{*path}', (req, res) => {
-    res.sendFile(path.join(__dirname, 'client/dist/index.html'));
+    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
 const PORT = process.env.PORT || 3000;
