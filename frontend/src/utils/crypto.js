@@ -19,12 +19,8 @@ export const deriveKey = (password) => {
  * Encrypts content using AES-256
  */
 export const encryptMessage = (content, password) => {
-  const key = deriveKey(password);
-  // CryptoJS.AES generates a random IV automatically and prepends it in OpenSSL format
-  const encrypted = CryptoJS.AES.encrypt(content, key, {
-    mode: CryptoJS.mode.CBC,
-    padding: CryptoJS.pad.Pkcs7
-  });
+  const keyString = deriveKey(password).toString(CryptoJS.enc.Hex);
+  const encrypted = CryptoJS.AES.encrypt(content, keyString);
   return encrypted.toString();
 };
 
@@ -33,11 +29,8 @@ export const encryptMessage = (content, password) => {
  */
 export const decryptMessage = (ciphertext, password) => {
   try {
-    const key = deriveKey(password);
-    const decrypted = CryptoJS.AES.decrypt(ciphertext, key, {
-      mode: CryptoJS.mode.CBC,
-      padding: CryptoJS.pad.Pkcs7
-    });
+    const keyString = deriveKey(password).toString(CryptoJS.enc.Hex);
+    const decrypted = CryptoJS.AES.decrypt(ciphertext, keyString);
     const result = decrypted.toString(CryptoJS.enc.Utf8);
     return result || null;
   } catch (error) {
